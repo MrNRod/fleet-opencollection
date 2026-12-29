@@ -142,13 +142,28 @@ def sections(text, levels):
         yield level, title, text[end:marks[i + 1][2] if i + 1 < len(marks) else len(text)]
 
 
-def json_example(text):
+def json_examples(text, context):
+    """Parse a JSON block, which may hold several comma-separated alternatives."""
     # Fleet examples sometimes contain comments/trailing commas. Preserve strings.
     text = re.sub(r'("(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/)',
                   lambda m: m[0] if m[0].startswith('"') else '', text, flags=re.S)
     text = re.sub(r'("(?:\\.|[^"\\])*"|,\s*(?=[}\]]))',
                   lambda m: m[0] if m[0].startswith('"') else '', text)
-    return json.loads(text)
+    decoder, values, position = json.JSONDecoder(), [], 0
+    text = text.strip()
+    try:
+        while True:
+            value, position = decoder.raw_decode(text, position)
+            values.append(value)
+            if position == len(text):
+                return values
+            # Fleet 5.0 lists alternative objects in one block: {...},\n{...}
+            separator = re.compile(r'\s*,\s*(?={)').match(text, position)
+            if not separator or not isinstance(value, dict):
+                raise json.JSONDecodeError('Extra data', text, position)
+            position = separator.end()
+    except json.JSONDecodeError as error:
+        raise ValueError(f'Invalid JSON example in {context}: {error}') from error
 
 
 def params_from(text):
@@ -244,17 +259,26 @@ def parse_markdown(text):
                 language, raw = code.groups()
                 request_body = {'type': language.strip().lower(), 'data': raw}
                 if request_body['type'] == 'json':
-                    request_body['data'] = json_example(raw)
+                    values = json_examples(raw, f'{method} {path} ({label})')
+                    request_body['data'] = values[0]
+                    if len(values) > 1:
+                        warnings.append(f'{method} {path}: first of {len(values)} request body alternatives used')
             elif not is_request:
                 status = re.search(r'`(?:Status:\s*)?(\d{3})', chunk)
                 if status:
                     response = {'name': label, 'status': int(status[1])}
-                    if code:
-                        language, raw = code.groups()
-                        response['body'] = {'type': 'json' if language.strip() == 'json' else 'text',
-                                            'data': json.dumps(json_example(raw), indent=2, ensure_ascii=False)
-                                            if language.strip() == 'json' else raw}
-                    responses.append(response)
+                    if code and code[1].strip() == 'json':
+                        values = json_examples(code[2], f'{method} {path} ({label})')
+                        for number, value in enumerate(values, 1):
+                            responses.append({**response, 'name': label if number == 1 else f'{label} ({number})',
+                                              'body': {'type': 'json',
+                                                       'data': json.dumps(value, indent=2, ensure_ascii=False)}})
+                        if len(values) > 1:
+                            warnings.append(f'{method} {path}: {len(values)} response alternatives split into examples')
+                    else:
+                        if code:
+                            response['body'] = {'type': 'text', 'data': code[2]}
+                        responses.append(response)
                 elif code and 'response' in label.lower():
                     warnings.append(f'{method} {path}: response without status retained in request documentation')
         endpoint = {'group': group, 'title': title, 'method': method, 'path': path, 'params': params,

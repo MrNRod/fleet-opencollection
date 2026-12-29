@@ -125,6 +125,21 @@ This also applies to `DELETE /api/v1/fleet/teams/:id/users`.
             with self.assertRaises(ValueError):
                 g.parse_markdown(text)
 
+    def test_comma_separated_json_alternatives(self):
+        text = FIXTURE.replace('{"host": {"id": 1}}', '{"id": 1},\n{"id": 2}')
+        text = text.replace(' "enabled": true,}', ' "enabled": true,},\n{"name": "second"}')
+        endpoints, _, warnings = g.parse_markdown(text)
+        self.assertEqual(endpoints[0]['body']['data'], {'name': 'https://example.test/a//b', 'enabled': True})
+        responses = endpoints[0]['responses']
+        self.assertEqual([r['name'] for r in responses], ['Default response', 'Default response (2)'])
+        self.assertEqual([json.loads(r['body']['data']) for r in responses], [{'id': 1}, {'id': 2}])
+        self.assertEqual(len(warnings), 2)
+
+    def test_invalid_json_error_identifies_endpoint(self):
+        for bad in ['{"id": 1 "name": 2}', '{"id": 1} {"id": 2}', '{"id": 1}, nope']:
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, r'PATCH /api/v1/fleet/hosts/:id \(Default response\)'):
+                g.parse_markdown(FIXTURE.replace('{"host": {"id": 1}}', bad))
+
     def test_deterministic_generation(self):
         self.assertEqual(g.build(FIXTURE, 'test', 'test'), g.build(FIXTURE, 'test', 'test'))
 
