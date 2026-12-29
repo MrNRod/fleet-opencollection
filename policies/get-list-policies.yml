@@ -42,6 +42,8 @@ http:
     description: Filters policies by targeted platform. Accepts `"darwin"`, `"windows"`, `"linux"`, or `"chrome"`.
       Policies that target all platforms (empty `platform` field) are always included.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Global GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   `GET /api/v1/fleet/global/policies`
 
   #### Parameters

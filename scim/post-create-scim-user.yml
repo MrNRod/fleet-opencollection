@@ -32,6 +32,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   `POST /api/v1/fleet/scim/Users`

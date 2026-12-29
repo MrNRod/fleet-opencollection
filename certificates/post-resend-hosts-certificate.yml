@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required.** The ID of the certificate to resend to the host.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Resends a certificate for the specified host. Currently, only Android certificates are supported.
 
   `POST /api/v1/fleet/hosts/:id/certificates/:certificate_template_id/resend`

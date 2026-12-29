@@ -1,0 +1,107 @@
+info:
+  name: Add Volume Purchasing Program (VPP) token
+  type: http
+  seq: 3
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/fleet/vpp_tokens'
+  auth: inherit
+  body:
+    type: multipart-form
+    data:
+    - name: token
+      value: []
+      description: '**Required**. The content token (.vpptoken) file downloaded from Apple Business.'
+      disabled: false
+      type: file
+docs: |-
+  ((Global admin))
+
+  _Available in Fleet Premium_
+
+  `POST /api/v1/fleet/vpp_tokens`
+
+  #### Parameters
+
+  | Name | Type | In | Description |
+  | ---- | ---- | -- | ----------- |
+  | token | file | form | **Required**. The content token (.vpptoken) file downloaded from Apple Business. |
+
+  A new VPP token isn't assigned to any fleet. To assign it, use [Update VPP token's fleets](#update-vpp-tokens-fleets).
+
+  #### Example
+
+  `POST /api/v1/fleet/vpp_tokens`
+
+  ##### Request header
+
+  ```http
+  Content-Length: 850
+  Content-Type: multipart/form-data; boundary=------------------------f02md47480und42y
+  ```
+
+  ##### Request body
+
+  ```http
+  --------------------------f02md47480und42y
+  Content-Disposition: form-data; name="token"; filename="sToken_for_Acme.vpptoken"
+  Content-Type: application/octet-stream
+
+  <TOKEN_DATA>
+  --------------------------f02md47480und42y
+  ```
+
+  ##### Default response
+
+  `Status: 202`
+
+  ```json
+  {
+    "token": {
+      "id": 1,
+      "org_name": "Fleet Device Management Inc.",
+      "location": "Fleet Device Management Inc.",
+      "country_code": "us",
+      "renew_date": "2027-10-20T00:00:00Z",
+      "created_at": "2026-10-20T14:02:11Z",
+      "teams": null,
+      "fleets": null
+    }
+  }
+  ```
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#add-volume-purchasing-program-vpp-token
+examples:
+- name: 202 Default response
+  request:
+    method: POST
+    url: '{{baseUrl}}/api/v1/fleet/vpp_tokens'
+    body:
+      type: multipart-form
+      data:
+      - name: token
+        value: []
+        description: '**Required**. The content token (.vpptoken) file downloaded from Apple Business.'
+        disabled: false
+        type: file
+  response:
+    status: 202
+    statusText: Accepted
+    body:
+      type: json
+      data: |-
+        {
+          "token": {
+            "id": 1,
+            "org_name": "Fleet Device Management Inc.",
+            "location": "Fleet Device Management Inc.",
+            "country_code": "us",
+            "renew_date": "2027-10-20T00:00:00Z",
+            "created_at": "2026-10-20T14:02:11Z",
+            "teams": null,
+            "fleets": null
+          }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

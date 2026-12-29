@@ -12,8 +12,16 @@ http:
     type: query
     disabled: true
     description: '**Required**. The fleet ID.'
+  - name: vpp_token_id
+    value: ''
+    type: query
+    disabled: true
+    description: '**Required if the fleet has more than one VPP token**. The ID of the VPP token to list apps from.
+      The VPP token must be assigned to the fleet. Not needed if the fleet has only one VPP token.'
 docs: |-
-  Returns the list of Apple App Store (VPP) apps that can be added to the specified fleet. If an app is already added to the fleet, it's excluded from the list.
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
+  Returns the list of Apple App Store (VPP) apps that can be added to the specified fleet from the specified VPP token. If an app is already added to the fleet for a platform, from any VPP token, it's excluded from the list for that platform.
 
   `GET /api/v1/fleet/software/app_store_apps`
 
@@ -22,6 +30,7 @@ docs: |-
   | Name    | Type | In | Description |
   | ------- | ---- | -- | ----------- |
   | fleet_id | integer | query | **Required**. The fleet ID. |
+  | vpp_token_id | integer | query | **Required if the fleet has more than one VPP token**. The ID of the VPP token to list apps from. The VPP token must be assigned to the fleet. Not needed if the fleet has only one VPP token. |
 
   #### Example
 
@@ -74,6 +83,12 @@ examples:
       type: query
       disabled: true
       description: '**Required**. The fleet ID.'
+    - name: vpp_token_id
+      value: ''
+      type: query
+      disabled: true
+      description: '**Required if the fleet has more than one VPP token**. The ID of the VPP token to list apps
+        from. The VPP token must be assigned to the fleet. Not needed if the fleet has only one VPP token.'
   response:
     status: 200
     statusText: OK

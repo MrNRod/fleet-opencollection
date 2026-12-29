@@ -40,6 +40,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Lists all [custom host vitals](https://fleetdm.com/guides/custom-host-vitals), which can be referenced as `$FLEET_HOST_VITAL_<id>` in scripts and configuration profiles, or as `custom_host_vital_id` in a Host vitals label's [`criteria`](#criteria).
 
   `GET /api/v1/fleet/custom_host_vitals`

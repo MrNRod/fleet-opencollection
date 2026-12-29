@@ -24,6 +24,8 @@ http:
     description: SCIM filter expression. Only `userName eq "<value>"` and `emails[type eq "<type>"].value eq "<value>"`
       are supported.
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   `GET /api/v1/fleet/scim/Users`

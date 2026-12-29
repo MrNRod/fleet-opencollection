@@ -17,6 +17,8 @@ http:
     disabled: true
     description: '**Required**. The fleet ID.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium._
 
   Download the icon added via [Update software icon](#update-software-icon) or icon from the Apple App Store (VPP). **This endpoint requires authentication.**

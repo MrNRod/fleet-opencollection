@@ -19,6 +19,8 @@ http:
     disabled: true
     description: If specified and set to "media", downloads the script's contents.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   _Available in Fleet Premium_
 
   Get a script that will automatically run during macOS setup.

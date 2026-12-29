@@ -23,6 +23,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Removes manual labels from a host.
 
   `DELETE /api/v1/fleet/hosts/:id/labels`

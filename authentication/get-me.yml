@@ -13,6 +13,8 @@ http:
     disabled: true
     description: 'If set to true, includes the columns the user hides on the **Hosts** page (default: `false`).'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Retrieves the user data for the authenticated user.
 
   `GET /api/v1/fleet/me`

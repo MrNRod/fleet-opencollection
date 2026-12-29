@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The software installation UUID.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   _Available in Fleet Premium._
 
   `GET /api/v1/fleet/software/install/:install_uuid/results`
@@ -24,7 +26,7 @@ docs: |-
   | ----            | ------- | ---- | --------------------------------------------     |
   | install_uuid | string | path | **Required**. The software installation UUID.|
 
-  When an install attempt was skipped because a patch policy has `patch_when_closed` or `notify_before_patching` enabled, and the app was open, `status` will be `failed_install`, and `pre_install_query_output` will be `"The app was open\nInstall stopped"` or `"The app was open\nInstall stopped\nFleet notifies the end user 1 hour before the patch is forced."`. In this case, Fleet will try again on the next policy run.
+  When an install attempt was skipped because a patch policy has `patch_when_closed`, `notify_before_patching`, or `patch_deadline` enabled, and the app was open, `status` will be `failed_install`, and `pre_install_query_output` will be `"The app was open\nInstall stopped"` (`patch_when_closed`), `"The app was open\nInstall stopped\nFleet notifies the end user 1 hour before the patch is forced."` (`notify_before_patching`), or `"The app was open\nInstall stopped\nFleet notifies the end user 1 hour before the patch deadline."` (`patch_deadline`). In this case, Fleet will try again on the next policy run.
 
   #### Example
 

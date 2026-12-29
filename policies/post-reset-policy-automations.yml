@@ -26,6 +26,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((GitOps))
+
   Resets [webhook and ticket policy automations](https://fleetdm.com/docs/using-fleet/automations#webhooks-and-tickets) status for *all* hosts failing the specified policies. On the next automation run, any failing host will be considered newly failing.
 
   `POST /api/v1/fleet/automations/reset`

@@ -59,6 +59,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns a list of reports. To see each report's data, use the [get report data](#get-report-data) endpoint.
 
   `GET /api/v1/fleet/reports`

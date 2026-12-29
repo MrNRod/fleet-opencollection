@@ -17,6 +17,8 @@ http:
     disabled: true
     description: If specified and set to "media", downloads the profile.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   > [Download custom macOS setting](https://github.com/fleetdm/fleet/blob/fleet-v4.40.0/docs/REST%20API/rest-api.md#download-custom-macos-setting-configuration-profile) (`GET /api/v1/fleet/mdm/apple/profiles/:profile_id`) API endpoint is deprecated as of Fleet 4.41. It is maintained for backwards compatibility. Please use the API endpoint below instead.
 
   `GET /api/v1/fleet/configuration_profiles/:profile_uuid`

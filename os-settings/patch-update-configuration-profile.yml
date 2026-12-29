@@ -53,6 +53,8 @@ http:
       disabled: true
       type: text
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium._
 
   Update an existing configuration profile. Use this endpoint to change which hosts a profile is applied to (labels/custom targets) and/or to upload a new profile file.

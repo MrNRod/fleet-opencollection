@@ -49,6 +49,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((GitOps))
+
   _Available in Fleet Premium_
 
   `POST /api/v1/fleet/fleets/:id/agent_options`

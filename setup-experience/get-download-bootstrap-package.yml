@@ -13,6 +13,8 @@ http:
     disabled: true
     description: '**Required** The token of the bootstrap package.'
 docs: |-
+  ((Public with valid token))
+
   _Available in Fleet Premium_
 
   Download a bootstrap package.

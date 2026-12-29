@@ -24,6 +24,8 @@ http:
       disabled: true
       type: text
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Add an Apple asset declaration to reference in a configuration profile.
 
   > You need to send a request of type `multipart/form-data`.

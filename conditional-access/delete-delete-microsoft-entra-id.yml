@@ -1,12 +1,14 @@
 info:
   name: Delete Microsoft Entra ID
   type: http
-  seq: 3
+  seq: 4
 http:
   method: DELETE
   url: '{{baseUrl}}/api/v1/fleet/conditional-access/microsoft'
   auth: inherit
 docs: |-
+  ((Global admin))
+
   Disconnects Fleet from Entra. This won't unblock end users failing policies. Learn how to [unblock end users](https://fleetdm.com/guides/entra-conditional-access-integration#disable).
 
   `DELETE /api/v1/fleet/conditional-access/microsoft`

@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/conditional_access/idp/apple/profile'
   auth: inherit
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps)) ((Global technician))
+
   Download the macOS configuration profile (.mobileconfig) for Okta conditional access. This profile configures SCEP enrollment and client certificate authentication on macOS hosts.
 
   `GET /api/v1/fleet/conditional_access/idp/apple/profile`

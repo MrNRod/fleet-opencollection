@@ -24,6 +24,8 @@ http:
     description: Limits the number of `vulnerabilities` returned. (If omitted, returns all vulnerabilities.) For
       Linux OS's, doesn't limit the number of vulnerabilities returned in the `kernels` array.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Retrieves information about the specified operating system (OS) version.
 
   `GET /api/v1/fleet/os_versions/:id`

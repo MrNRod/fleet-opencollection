@@ -13,6 +13,8 @@ http:
     disabled: true
     description: The fleet ID for which to delete the custom enrollment profile, or "Unassigned" if omitted.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Deletes the custom MDM setup enrollment profile assigned to a fleet or "Unassigned".

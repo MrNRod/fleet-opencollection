@@ -1,0 +1,107 @@
+info:
+  name: Update patch deadline settings
+  type: http
+  seq: 27
+http:
+  method: PATCH
+  url: '{{baseUrl}}/api/v1/fleet/software/patch_deadline_settings'
+  auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+        "fleet_id": 3,
+        "days": [
+          "monday",
+          "wednesday",
+          "friday"
+        ],
+        "time": "11:00"
+      }
+  headers:
+  - name: Content-Type
+    value: application/json
+docs: |-
+  _Available in Fleet Premium_
+
+  Sets the days and time when Fleet patches Fleet-maintained apps with a patch policy that has `patch_deadline` set to `true`. 1 hour before the deadline, Fleet shows the end user a notification listing the apps that will close and update. If the notification can't be shown (for example, the host is offline or the screen is locked), Fleet shows it as soon as it can and installs 1 hour later. Only global and fleet admins and maintainers can call this endpoint.
+
+  `PATCH /api/v1/fleet/software/patch_deadline_settings`
+
+  #### Parameters
+
+  | Name     | Type    | In   | Description                                                                                                                                                                         |
+  | -------- | ------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | fleet_id | integer | body | **Required**. The fleet ID. Use `0` for "Unassigned" hosts.                                                                                                                          |
+  | days     | array   | body | **Required**. Days of the week when the deadline applies. Options are `"monday"`, `"tuesday"`, `"wednesday"`, `"thursday"`, `"friday"`, `"saturday"`, and `"sunday"`. Must include at least one day. |
+  | time     | string  | body | **Required**. The deadline, formatted as `HH:MM` in the host's local time (e.g. `"11:00"`). Fleet doesn't patch a host until it has collected the host's timezone.  |
+
+  #### Example
+
+  `PATCH /api/v1/fleet/software/patch_deadline_settings`
+
+  ##### Request body
+
+  ```json
+  {
+    "fleet_id": 3,
+    "days": ["monday", "wednesday", "friday"],
+    "time": "11:00"
+  }
+  ```
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "patch_deadline_settings": {
+      "fleet_id": 3,
+      "days": ["monday", "wednesday", "friday"],
+      "time": "11:00"
+    }
+  }
+  ```
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#update-patch-deadline-settings
+examples:
+- name: 200 Default response
+  request:
+    method: PATCH
+    url: '{{baseUrl}}/api/v1/fleet/software/patch_deadline_settings'
+    body:
+      type: json
+      data: |-
+        {
+          "fleet_id": 3,
+          "days": [
+            "monday",
+            "wednesday",
+            "friday"
+          ],
+          "time": "11:00"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "patch_deadline_settings": {
+            "fleet_id": 3,
+            "days": [
+              "monday",
+              "wednesday",
+              "friday"
+            ],
+            "time": "11:00"
+          }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

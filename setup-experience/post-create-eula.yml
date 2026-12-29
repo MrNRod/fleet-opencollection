@@ -22,6 +22,8 @@ http:
       disabled: false
       type: file
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   _Available in Fleet Premium_
 
   Upload an EULA that will be shown during the macOS DEP flow or Windows enrollment. If no custom terms are uploaded for Windows, Fleet uses a default terms of service page.

@@ -1,0 +1,64 @@
+info:
+  name: Get Okta Windows configuration profiles
+  type: http
+  seq: 3
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/fleet/conditional_access/idp/windows/profiles'
+  auth: inherit
+docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps)) ((Global technician))
+
+  _Available in Fleet Premium._
+
+  Get the Windows configuration profiles (SyncML) for Okta conditional access. Requires a global admin, maintainer, technician, or GitOps user.
+
+  Before uploading `scep_profile`, replace `<!-- Replace with a global enroll secret -->` with a [custom variable](https://fleetdm.com/guides/secrets-in-scripts-and-configuration-profiles) that holds a global enroll secret (recommended), or with the secret itself. Fleet rejects the profile until you do.
+
+  The profiles require Windows 11 Pro, Enterprise, or Education. Windows Home isn't supported.
+
+  `GET /api/v1/fleet/conditional_access/idp/windows/profiles`
+
+  #### Parameters
+
+  None.
+
+  #### Example
+
+  `GET /api/v1/fleet/conditional_access/idp/windows/profiles`
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "scep_profile": "<!-- Fleet conditional access for Okta: SCEP certificate (user store) -->\n<Add>...</Exec>",
+    "browser_profile": "<!-- Fleet conditional access for Okta: Chrome and Edge auto-select the certificate for the mTLS endpoint -->\n<Add>...</Replace>"
+  }
+  ```
+
+  | Field | Description |
+  | ----- | ----------- |
+  | scep_profile | Profile that enrolls the conditional access certificate into the signed-in user's certificate store. |
+  | browser_profile | Profile that configures Chrome and Edge to present the certificate to Okta. Optional: without it, the browser asks the end user to pick the certificate. |
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#get-okta-windows-configuration-profiles
+examples:
+- name: 200 Default response
+  request:
+    method: GET
+    url: '{{baseUrl}}/api/v1/fleet/conditional_access/idp/windows/profiles'
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "scep_profile": "<!-- Fleet conditional access for Okta: SCEP certificate (user store) -->\n<Add>...</Exec>",
+          "browser_profile": "<!-- Fleet conditional access for Okta: Chrome and Edge auto-select the certificate for the mTLS endpoint -->\n<Add>...</Replace>"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

@@ -11,6 +11,8 @@ http:
     type: path
     description: '**Required**. The host''s [Fleet Desktop token](https://fleetdm.com/guides/fleet-desktop#secure-fleet-desktop).'
 docs: |-
+  ((Public with valid token))
+
   Same as [Refetch host](#refetch-host) except with the Fleet Desktop token instead the host ID.
 
   `POST /api/v1/fleet/device/:token/refetch`

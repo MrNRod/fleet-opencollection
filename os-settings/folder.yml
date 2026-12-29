@@ -1,6 +1,6 @@
 info:
   name: OS settings
   type: folder
-  seq: 10
+  seq: 11
 request:
   auth: inherit

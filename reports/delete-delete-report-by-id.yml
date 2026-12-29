@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The ID of the report.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes the report specified by ID.
 
   `DELETE /api/v1/fleet/reports/id/:id`

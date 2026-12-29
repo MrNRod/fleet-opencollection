@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The user''s id.'
 docs: |-
+  ((Admin)) ((Global maintainer)) ((Global technician)) ((Global observer+)) ((Global observer))
+
   Returns all information about a specific user.
 
   `GET /api/v1/fleet/users/:id`

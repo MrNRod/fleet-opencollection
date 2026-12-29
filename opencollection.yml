@@ -1,7 +1,7 @@
 opencollection: 1.0.0
 info:
   name: Fleet REST API
-  version: 4.96.1
+  version: 5.0.0
 request:
   auth:
     type: bearer
@@ -9,9 +9,9 @@ request:
 docs:
   type: text/markdown
   content: |-
-    Unofficial Fleet API collection generated directly from fleet-v4.96.1. HTTP only; excludes WebSocket/SockJS and historical routes mentioned only in deprecation notices.
+    Unofficial Fleet API collection generated directly from fleet-v5.0.0. HTTP only; excludes WebSocket/SockJS and historical routes mentioned only in deprecation notices.
 
-    Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adapted from [Fleet REST API documentation](https://github.com/fleetdm/fleet/blob/fleet-v4.96.1/docs/REST%20API/rest-api.md).
+    Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adapted from [Fleet REST API documentation](https://github.com/fleetdm/fleet/blob/fleet-v5.0.0/docs/REST%20API/rest-api.md).
 
     Copyright (c) 2020-present Fleet Device Management Inc. Copyright (c) 2017 Kolide.
 
@@ -19,10 +19,10 @@ docs:
 bundled: false
 extensions:
   fleet:
-    source_ref: fleet-v4.96.1
-    source_sha256: 99574eff690317cf132c7a26b3226e98a98aed2b2d2f978da8715b4ae78687de
-    operation_count: 281
-    path_count: 211
+    source_ref: fleet-v5.0.0
+    source_sha256: a27d065e4ff87f7c25119318bd98f6eaa11c2bc900d24c23283abbc5681e30e4
+    operation_count: 288
+    path_count: 216
     skipped_sections:
     - Retrieve your API token
     - Retrieve live report results (standard WebSocket API)
@@ -36,6 +36,8 @@ extensions:
     - 'GET /api/v1/fleet/activities: response without status retained in request documentation'
     - 'GET /api/v1/fleet/policies/:id/automation_activities: status corrected from path to query'
     - 'GET /api/v1/fleet/policies/:id/automation_activities: query corrected from path to query'
+    - 'POST /api/v1/fleet/certificate_authorities: 2 response alternatives split into examples'
+    - 'GET /api/v1/fleet/certificate_authorities/:id: 2 response alternatives split into examples'
     - 'GET /api/v1/fleet/configuration_profiles/:profile_uuid: response without status retained in request documentation'
     - 'GET /api/v1/fleet/configuration_profiles/:profile_uuid: response without status retained in request documentation'
     - 'GET /api/v1/fleet/assets/:asset_uuid: response without status retained in request documentation'
@@ -86,6 +88,7 @@ extensions:
     - conditional-access/folder.yml
     - conditional-access/get-get-okta-certificate.yml
     - conditional-access/get-get-okta-configuration-profile.yml
+    - conditional-access/get-get-okta-windows-configuration-profiles.yml
     - custom-host-vitals/delete-delete-custom-host-vital.yml
     - custom-host-vitals/folder.yml
     - custom-host-vitals/get-list-custom-host-vitals.yml
@@ -184,6 +187,8 @@ extensions:
     - integrations/get-list-apple-business-ab-tokens.yml
     - integrations/get-list-microsoft-graph-credentials.yml
     - integrations/get-list-volume-purchasing-program-vpp-tokens.yml
+    - integrations/patch-update-volume-purchasing-program-vpp-tokens-fleets.yml
+    - integrations/post-add-volume-purchasing-program-vpp-token.yml
     - integrations/put-modify-microsoft-graph-credentials.yml
     - labels/delete-delete-label-by-id.yml
     - labels/delete-delete-label-by-name.yml
@@ -194,6 +199,8 @@ extensions:
     - labels/get-list-labels.yml
     - labels/patch-update-label.yml
     - labels/post-add-label.yml
+    - mcp-server/folder.yml
+    - mcp-server/post-use-fleets-mcp-server.yml
     - os-settings/delete-delete-apple-asset-declaration.yml
     - os-settings/delete-delete-configuration-profile.yml
     - os-settings/folder.yml
@@ -315,6 +322,7 @@ extensions:
     - software/get-download-software.yml
     - software/get-get-fleet-maintained-app.yml
     - software/get-get-operating-system-version.yml
+    - software/get-get-patch-deadline-settings.yml
     - software/get-get-software-install-result.yml
     - software/get-get-software-version.yml
     - software/get-get-software.yml
@@ -325,6 +333,7 @@ extensions:
     - software/get-list-software.yml
     - software/patch-update-app-store-app.yml
     - software/patch-update-package.yml
+    - software/patch-update-patch-deadline-settings.yml
     - software/post-add-app-store-app.yml
     - software/post-add-fleet-maintained-app.yml
     - software/post-add-package.yml
@@ -348,6 +357,7 @@ extensions:
     - users/get-list-sessions.yml
     - users/get-list-users.yml
     - users/get-verify-invite.yml
+    - users/patch-update-api-only-user.yml
     - users/patch-update-invite.yml
     - users/patch-update-user.yml
     - users/post-create-api-only-user.yml

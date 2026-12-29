@@ -14,6 +14,8 @@ http:
     description: _Available in Fleet Premium_. The ID of the fleet to get the script for. If not specified, script
       will be returned for "Unassigned" hosts.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Delete a script that will automatically run during macOS setup.

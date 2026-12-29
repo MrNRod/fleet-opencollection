@@ -50,6 +50,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   `GET /api/v1/fleet/policies/:id/automation_activities`
 
   #### Parameters

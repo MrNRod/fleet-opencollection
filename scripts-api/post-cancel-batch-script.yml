@@ -11,6 +11,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   `POST /api/v1/fleet/scripts/batch/:batch_execution_id/cancel`
 
   #### Example

@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required.** The UUID of the self-service configuration profile to install.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium._
 
   Installs a self-service (opt-in) configuration profile on the specified host on the end user's behalf. Fleet queues the install and delivers it on the next profile run. Only `.mobileconfig` profiles with `self_service` set to `true` can be installed this way.

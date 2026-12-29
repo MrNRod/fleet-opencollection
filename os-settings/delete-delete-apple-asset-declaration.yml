@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required** The UUID of the asset to delete.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes an Apple asset declaration.
 
   > If an asset is referenced in a configuration profile, you must delete the configuration profile first before being able to remove the asset.

@@ -20,6 +20,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician))
+
   Run a script on a host.
 
   The script will be added to the host's list of upcoming activities.

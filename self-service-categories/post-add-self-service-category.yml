@@ -17,6 +17,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Creates a new self-service category on the specified fleet. Only global and fleet admins and maintainers can call this endpoint.
 
   `POST /api/v1/fleet/software/self_service_categories`

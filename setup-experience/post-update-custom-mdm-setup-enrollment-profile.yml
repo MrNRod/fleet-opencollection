@@ -18,6 +18,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Sets the custom MDM setup enrollment profile for a fleet or "Unassigned".

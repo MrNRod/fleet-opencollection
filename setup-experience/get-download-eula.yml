@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required** The token of the EULA file.'
 docs: |-
+  ((Public with valid token))
+
   _Available in Fleet Premium_
 
   Download an EULA file

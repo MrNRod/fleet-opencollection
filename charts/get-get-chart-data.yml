@@ -95,6 +95,8 @@ http:
     description: '`cve` metric only. Comma-separated list of CVEs (for example `CVE-2024-1234`) to exclude from
       the chart.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns time-series data for a dashboard chart, as a list of per-bucket distinct host counts over a recent window.
 
   The available metrics are:

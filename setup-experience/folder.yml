@@ -1,6 +1,6 @@
 info:
   name: Setup experience
   type: folder
-  seq: 11
+  seq: 12
 request:
   auth: inherit

@@ -15,6 +15,8 @@ http:
       labels. Specify `"global"` to show only globally-available labels. If omitted, Fleet returns all global labels,
       plus all labels for fleets to which the requestor has access.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns a list of labels in Fleet, including basic information on each label.
 
   `GET /api/v1/fleet/labels/summary`

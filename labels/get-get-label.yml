@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The label''s id.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns the specified label.
 
   `GET /api/v1/fleet/labels/:id`

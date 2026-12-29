@@ -13,6 +13,8 @@ http:
     disabled: true
     description: The fleet ID to filter the summary.
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Get aggregate status counts of bootstrap packages delivered to DEP enrolled hosts.

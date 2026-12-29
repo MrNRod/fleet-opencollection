@@ -22,6 +22,8 @@ http:
       disabled: true
       type: file
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   Upload a custom logo to display in the top navigation, setup experience window, and MDM migration dialog.
 
   > You need to send a request of type `multipart/form-data`.

@@ -57,6 +57,8 @@ http:
     description: '**Requires `order_key`**. The direction of the order given the order key. Options include `"asc"`
       and `"desc"`. Default is `"asc"`.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns a list of all operating systems.
 
   `GET /api/v1/fleet/os_versions`

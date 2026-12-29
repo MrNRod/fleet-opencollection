@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The execution id of the script.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Gets the result of a script that was executed.
 
   `GET /api/v1/fleet/scripts/results/:execution_id`

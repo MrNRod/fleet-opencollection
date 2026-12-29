@@ -34,6 +34,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   Partially updates a group using SCIM patch operations. Supports `add`, `replace`, and `remove` operations on `displayName`, `externalId`, and `members`.

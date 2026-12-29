@@ -22,6 +22,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   `POST /api/v1/fleet/global/policies`
 
   #### Parameters

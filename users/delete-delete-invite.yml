@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The user''s id.'
 docs: |-
+  ((Global admin))
+
   Delete the specified invite from Fleet.
 
   `DELETE /api/v1/fleet/invites/:id`

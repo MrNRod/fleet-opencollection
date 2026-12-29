@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/enrollment_profiles/manual'
   auth: inherit
 docs: |-
+  ((Admin)) ((Maintainer))
+
   Retrieves an unsigned manual enrollment profile for macOS hosts. Install this profile on macOS hosts to turn on MDM features manually.
 
   To add [human-device mapping](https://fleetdm.com/guides/foreign-vitals-map-idp-users-to-hosts), [add the end user's email to the enrollment profile](https://fleetdm.com/guides/config-less-fleetd-agent-deployment#using-human-device-mapping).

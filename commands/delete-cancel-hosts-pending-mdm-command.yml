@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required.** The UUID of the pending MDM command to cancel.'
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium._
 
   Cancels a pending MDM command (lock, wipe, or clear passcode) for the specified Apple host. The command will not be delivered to the host if it hasn't been sent yet.

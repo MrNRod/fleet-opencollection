@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. ID of the host to be unlocked.'
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Sends a command to unlock the specified iOS, iPadOS, Windows, or Linux host, or retrieves the unlock PIN for a macOS host.

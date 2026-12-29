@@ -11,6 +11,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Global admin))
+
   Returns runtime profiling data of the server in the format expected by `go tools pprof`. The responses are equivalent to those returned by the Go `http/pprof` package.
 
   Valid keys are: `cmdline`, `profile`, `symbol` and `trace`.

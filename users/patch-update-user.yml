@@ -22,6 +22,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin))
+
   `PATCH /api/v1/fleet/users/:id`
 
   #### Parameters

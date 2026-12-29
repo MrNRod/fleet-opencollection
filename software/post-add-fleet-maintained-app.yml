@@ -18,6 +18,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium._
 
   Add Fleet-maintained app so it's available for install.

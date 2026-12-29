@@ -14,6 +14,8 @@ http:
     description: _Available in Fleet Premium_. Filters the aggregate host information to only include hosts in the
       specified fleet.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Currently supported only on macOS.
 
   Retrieves MDM enrollment status and Munki versions, aggregated across all hosts.

@@ -32,7 +32,16 @@ http:
         to the specified fleet. If not specified, the package will be installed on "Unassigned" hosts.
       disabled: true
       type: text
+    - name: manual_agent_install
+      value: ''
+      description: 'If set to `true`, Fleet''s agent (fleetd) won''t be installed as part of automatic enrollment
+        (ADE) on macOS hosts, or on hosts that turn on MDM manually if the bootstrap package is installed during
+        manual enrollment. (Default: `false`)'
+      disabled: true
+      type: text
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Upload a bootstrap package that will be automatically installed during DEP setup.
@@ -51,6 +60,8 @@ docs: |-
   | upload_id | string | body | The `upload_id` from [Create staged upload](https://fleetdm.com/docs/rest-api/rest-api#create-staged-upload). Use instead of `package` for a package uploaded directly to GCS. |
   | filename | string | body | The package's file name, for example `bootstrap-package.pkg`. Required with `upload_id`. |
   | fleet_id | string | body | The fleet ID for the package. If specified, the package will be installed to hosts that are assigned to the specified fleet. If not specified, the package will be installed on "Unassigned" hosts. |
+  | manual_agent_install | boolean | body | If set to `true`, Fleet's agent (fleetd) won't be installed as part of automatic enrollment (ADE) on macOS hosts, or on hosts that turn on MDM manually if the bootstrap package is installed during manual enrollment. (Default: `false`) |
+
 
   #### Example
 
@@ -124,6 +135,13 @@ examples:
           assigned to the specified fleet. If not specified, the package will be installed on "Unassigned" hosts.
         disabled: true
         type: text
+      - name: manual_agent_install
+        value: ''
+        description: 'If set to `true`, Fleet''s agent (fleetd) won''t be installed as part of automatic enrollment
+          (ADE) on macOS hosts, or on hosts that turn on MDM manually if the bootstrap package is installed during
+          manual enrollment. (Default: `false`)'
+        disabled: true
+        type: text
   response:
     status: 200
     statusText: OK
@@ -155,6 +173,13 @@ examples:
         value: ''
         description: The fleet ID for the package. If specified, the package will be installed to hosts that are
           assigned to the specified fleet. If not specified, the package will be installed on "Unassigned" hosts.
+        disabled: true
+        type: text
+      - name: manual_agent_install
+        value: ''
+        description: 'If set to `true`, Fleet''s agent (fleetd) won''t be installed as part of automatic enrollment
+          (ADE) on macOS hosts, or on hosts that turn on MDM manually if the bootstrap package is installed during
+          manual enrollment. (Default: `false`)'
         disabled: true
         type: text
   response:

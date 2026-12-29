@@ -18,6 +18,8 @@ http:
     disabled: true
     description: Filter by platform ("windows" or "darwin")
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Currently supports Windows and macOS.
 
   Retrieves MDM enrollment summary. Windows servers are excluded from the aggregated data.

@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/scim/ServiceProviderConfig'
   auth: inherit
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   Returns Fleet's SCIM service provider configuration, including supported features.

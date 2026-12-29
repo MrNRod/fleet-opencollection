@@ -41,6 +41,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   List certificates added to Fleet.
 
   `GET /api/v1/fleet/certificates`

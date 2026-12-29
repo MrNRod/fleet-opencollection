@@ -21,6 +21,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Renames an existing self-service category. Only global and fleet admins and maintainers can call this endpoint.
 
   `PATCH /api/v1/fleet/software/self_service_categories/:id`

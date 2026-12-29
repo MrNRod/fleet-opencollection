@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required** The token of the EULA file.'
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   _Available in Fleet Premium_
 
   Delete an EULA file.

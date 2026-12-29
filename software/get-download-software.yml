@@ -22,6 +22,8 @@ http:
     disabled: true
     description: '**Required**. If specified and set to `"media"`, downloads the specified software package.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium._
 
   `GET /api/v1/fleet/software/titles/:id/package?alt=media`

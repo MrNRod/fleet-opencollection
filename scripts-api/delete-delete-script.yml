@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The ID of the script to delete.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes an existing script.
 
   `DELETE /api/v1/fleet/scripts/:id`

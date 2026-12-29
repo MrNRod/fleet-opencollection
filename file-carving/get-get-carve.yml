@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The desired carve''s ID.'
 docs: |-
+  ((Global admin))
+
   Retrieves the specified carve.
 
   `GET /api/v1/fleet/carves/:id`

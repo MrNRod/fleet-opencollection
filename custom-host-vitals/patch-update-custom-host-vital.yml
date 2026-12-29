@@ -21,6 +21,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   Renames a custom host vital. The vital's ID, its `$FLEET_HOST_VITAL_<id>` variable, and any host values already set for it, are unaffected.
 
   `PATCH /api/v1/fleet/custom_host_vitals/:id`

@@ -13,6 +13,8 @@ http:
     disabled: true
     description: '**Required**. The enroll secret of the fleet this host will be assigned to.'
 docs: |-
+  ((Public))
+
   `GET /api/v1/fleet/enrollment_profiles/ota`
 
   The returned value is a signed `.mobileconfig` OTA enrollment profile (see [Apple enrollment profile docs](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/OTASecurity/OTASecurity.html)). Install this profile on macOS, iOS, or iPadOS hosts to enroll them to a specific fleet in Fleet and turn on MDM features.

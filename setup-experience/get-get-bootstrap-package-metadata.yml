@@ -19,6 +19,8 @@ http:
     description: If set to `true`, the authorization will be for a `write` action instead of a `read`. Useful for
       the write-only `gitops` role when requesting the bootstrap metadata to check if the package needs to be replaced.
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Get information about a bootstrap package that was uploaded to Fleet.

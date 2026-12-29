@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/config'
   auth: inherit
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns all information about the Fleet's configuration.
 
   The `agent_options`, `sso_settings` and `smtp_settings` fields are only returned for admin and GitOps users with global access (see the [Role-based access guide](https://fleetdm.com/guides/role-based-access)).
@@ -46,7 +48,8 @@ docs: |-
       "enable_analytics": true,
       "live_query_disabled": false,
       "query_reports_disabled": false,
-      "ai_features_disabled": false
+      "ai_features_disabled": false,
+      "mcp_disabled": false
     },
     "smtp_settings": {
       "enable_smtp": false,
@@ -111,6 +114,7 @@ docs: |-
       "enable_turn_on_windows_mdm_manually": false,
       "apple_require_hardware_attestation": false,
       "only_allow_apple_business_enrollment": false,
+      "enable_profile_validation": true,
       "name_template": "",
       "macos_updates": {
         "minimum_version": "12.3.1",
@@ -203,6 +207,8 @@ docs: |-
       },
       "setup_experience": {
         "bootstrap_package": "",
+        "macos_enable_bootstrap_package_during_manual_enrollment": false,
+        "macos_enable_bootstrap_package_during_migration": false,
         "enable_end_user_authentication": false,
         "apple_setup_assistant": "path/to/config.json",
         "enable_release_device_manually": false,
@@ -408,7 +414,8 @@ examples:
             "enable_analytics": true,
             "live_query_disabled": false,
             "query_reports_disabled": false,
-            "ai_features_disabled": false
+            "ai_features_disabled": false,
+            "mcp_disabled": false
           },
           "smtp_settings": {
             "enable_smtp": false,
@@ -473,6 +480,7 @@ examples:
             "enable_turn_on_windows_mdm_manually": false,
             "apple_require_hardware_attestation": false,
             "only_allow_apple_business_enrollment": false,
+            "enable_profile_validation": true,
             "name_template": "",
             "macos_updates": {
               "minimum_version": "12.3.1",
@@ -582,6 +590,8 @@ examples:
             },
             "setup_experience": {
               "bootstrap_package": "",
+              "macos_enable_bootstrap_package_during_manual_enrollment": false,
+              "macos_enable_bootstrap_package_during_migration": false,
               "enable_end_user_authentication": false,
               "apple_setup_assistant": "path/to/config.json",
               "enable_release_device_manually": false,

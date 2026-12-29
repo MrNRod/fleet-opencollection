@@ -15,6 +15,8 @@ http:
     type: path
     description: '**Required**. The software title''s ID.'
 docs: |-
+  ((Public with valid token))
+
   Install self-service software on a macOS, Windows, or Linux host. The software must have a `self_service` flag `true` to be installed.
 
   `POST /api/v1/fleet/device/:token/software/install/:software_title_id`

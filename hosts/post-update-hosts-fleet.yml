@@ -26,6 +26,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium_
 
   `POST /api/v1/fleet/hosts/transfer`

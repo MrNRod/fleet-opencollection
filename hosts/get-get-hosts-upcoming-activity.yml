@@ -22,6 +22,8 @@ http:
     disabled: true
     description: Results per page.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   `GET /api/v1/fleet/hosts/:id/activities/upcoming`
 
   #### Parameters

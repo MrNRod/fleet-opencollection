@@ -1,0 +1,135 @@
+info:
+  name: Use Fleet's MCP server
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: '{{baseUrl}}/api/v1/fleet/mcp'
+  auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/list"
+      }
+  headers:
+  - name: Content-Type
+    value: application/json
+docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
+  _Available in Fleet Premium._
+
+  Connects an AI tool to Fleet's built-in [MCP server](https://fleetdm.com/guides/fleet-mcp). Point an MCP client at this URL, using the Streamable HTTP transport. The request body is an MCP JSON-RPC message.
+
+  Only API-only users can use this endpoint. If the user is limited to specific API endpoints, each tool also needs the endpoints it calls. To turn the MCP server off, set `server_settings.mcp_disabled` with [Modify configuration](#modify-configuration).
+
+  `POST /api/v1/fleet/mcp`
+
+  #### Example
+
+  `POST /api/v1/fleet/mcp`
+
+  ##### Request body
+
+  ```json
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list"
+  }
+  ```
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "tools": [
+        {
+          "annotations": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": true
+          },
+          "description": "Get the total count of active systems enrolled in Fleet",
+          "inputSchema": {
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "name": "get_total_system_count"
+        }
+      ]
+    }
+  }
+  ```
+
+  #### Errors
+
+  | Status | Description |
+  | ------ | ----------- |
+  | 400    | The MCP server is turned off (`server_settings.mcp_disabled`). |
+  | 401    | The API token is missing or invalid. |
+  | 402    | Fleet Premium is required. |
+  | 403    | The user isn't an API-only user, the user is limited to specific API endpoints that don't include this one, or the `Origin` header doesn't match `server_settings.server_url`. |
+  | 405    | `GET` requests aren't supported. |
+
+  ---
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#use-fleets-mcp-server
+examples:
+- name: 200 Default response
+  request:
+    method: POST
+    url: '{{baseUrl}}/api/v1/fleet/mcp'
+    body:
+      type: json
+      data: |-
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "method": "tools/list"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "tools": [
+              {
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true,
+                  "openWorldHint": true
+                },
+                "description": "Get the total count of active systems enrolled in Fleet",
+                "inputSchema": {
+                  "properties": {},
+                  "required": [],
+                  "type": "object"
+                },
+                "name": "get_total_system_count"
+              }
+            ]
+          }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

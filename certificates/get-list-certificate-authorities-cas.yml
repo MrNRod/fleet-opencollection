@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/certificate_authorities'
   auth: inherit
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   `GET /api/v1/fleet/certificate_authorities`
 
   #### Example
@@ -24,6 +26,12 @@ docs: |-
         "id": 3,
         "name": "DIGICERT_PROD",
         "type": "digicert"
+      },
+      {
+        "id": 7,
+        "name": "EJBCA_WIFI",
+        "type": "ejbca",
+        "mtls_cert_expires_at": "2027-10-15T09:21:10Z"
       },
       {
         "id": 2,
@@ -77,6 +85,12 @@ examples:
               "id": 3,
               "name": "DIGICERT_PROD",
               "type": "digicert"
+            },
+            {
+              "id": 7,
+              "name": "EJBCA_WIFI",
+              "type": "ejbca",
+              "mtls_cert_expires_at": "2027-10-15T09:21:10Z"
             },
             {
               "id": 2,

@@ -1,0 +1,156 @@
+info:
+  name: Update Volume Purchasing Program (VPP) token's fleets
+  type: http
+  seq: 5
+http:
+  method: PATCH
+  url: '{{baseUrl}}/api/v1/fleet/vpp_tokens/:id/fleets'
+  auth: inherit
+  params:
+  - name: id
+    value: ''
+    type: path
+    description: '**Required**. The VPP token''s ID.'
+  body:
+    type: json
+    data: |-
+      {
+        "fleets": [
+          1,
+          2
+        ]
+      }
+  headers:
+  - name: Content-Type
+    value: application/json
+docs: |-
+  ((Global admin))
+
+  _Available in Fleet Premium_
+
+  Update the fleets that have access to a Volume Purchasing Program (VPP) token's App Store apps.
+
+  `PATCH /api/v1/fleet/vpp_tokens/:id/fleets`
+
+  #### Parameters
+
+  | Name | Type | In | Description |
+  | ---- | ---- | -- | ----------- |
+  | id | integer | path | **Required**. The VPP token's ID. |
+  | fleets | array | body | The IDs of the fleets that have access to this VPP token's App Store apps. Use `0` for "Unassigned" hosts. To assign the VPP token to all fleets, use an empty array (`[]`). If `null` or not specified, the VPP token isn't assigned to any fleet. |
+
+  A fleet can have more than one VPP token. A VPP token assigned to all fleets is available in every fleet, including fleets created later, in addition to any other VPP tokens assigned to those fleets. A VPP token can't be assigned to all fleets and specific fleets at the same time.
+
+  When a VPP token is removed from a fleet, App Store apps that were added to that fleet from that VPP token are deleted from the fleet.
+
+  #### Example
+
+  `PATCH /api/v1/fleet/vpp_tokens/1/fleets`
+
+  ##### Request body
+
+  ```json
+  {
+    "fleets": [1, 2]
+  }
+  ```
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "token": {
+      "id": 1,
+      "org_name": "Fleet Device Management Inc.",
+      "location": "Fleet Device Management Inc.",
+      "country_code": "us",
+      "renew_date": "2027-10-20T00:00:00Z",
+      "created_at": "2026-10-20T14:02:11Z",
+      "teams": [
+        {
+          "name": "💻 Workstations",
+          "team_id": 1
+        },
+        {
+          "name": "📱🏢 Company-owned iPhones",
+          "team_id": 2
+        }
+      ],
+      "fleets": [
+        {
+          "name": "💻 Workstations",
+          "fleet_id": 1
+        },
+        {
+          "name": "📱🏢 Company-owned iPhones",
+          "fleet_id": 2
+        }
+      ]
+    }
+  }
+  ```
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#update-volume-purchasing-program-vpp-tokens-fleets
+examples:
+- name: 200 Default response
+  request:
+    method: PATCH
+    url: '{{baseUrl}}/api/v1/fleet/vpp_tokens/:id/fleets'
+    params:
+    - name: id
+      value: ''
+      type: path
+      description: '**Required**. The VPP token''s ID.'
+    body:
+      type: json
+      data: |-
+        {
+          "fleets": [
+            1,
+            2
+          ]
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "token": {
+            "id": 1,
+            "org_name": "Fleet Device Management Inc.",
+            "location": "Fleet Device Management Inc.",
+            "country_code": "us",
+            "renew_date": "2027-10-20T00:00:00Z",
+            "created_at": "2026-10-20T14:02:11Z",
+            "teams": [
+              {
+                "name": "💻 Workstations",
+                "team_id": 1
+              },
+              {
+                "name": "📱🏢 Company-owned iPhones",
+                "team_id": 2
+              }
+            ],
+            "fleets": [
+              {
+                "name": "💻 Workstations",
+                "fleet_id": 1
+              },
+              {
+                "name": "📱🏢 Company-owned iPhones",
+                "fleet_id": 2
+              }
+            ]
+          }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

@@ -20,7 +20,9 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
-  Get details of the certificate authority.
+  ((Admin)) ((Maintainer)) ((GitOps))
+
+  Get details of the certificate authority. Secrets, like the API token of a DigiCert CA or the client certificate and password of an EJBCA CA, are masked or not returned.
 
   `GET /api/v1/fleet/certificate_authorities/:id`
 
@@ -51,6 +53,44 @@ docs: |-
       "$FLEET_VAR_HOST_HARDWARE_SERIAL"
     ],
     "certificate_seat_id": "$FLEET_VAR_HOST_END_USER_EMAIL_IDP"
+  },
+  {
+    "id": 7,
+    "type": "google_cas",
+    "name": "GOOGLE_WIFI",
+    "project": "my-project",
+    "location": "us-central1",
+    "ca_pool": "my-ca-pool",
+    "api_key_json": "********"
+  }
+  ```
+
+  #### Example (EJBCA)
+
+  `GET /api/v1/fleet/certificate_authorities/7`
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "id": 7,
+    "type": "ejbca",
+    "name": "EJBCA_WIFI",
+    "url": "https://ejbca.example.com:8443",
+    "trust_ca_bundle": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "certificate_authority_name": "ManagementCA",
+    "certificate_profile_name": "ENDUSER",
+    "end_entity_profile_name": "WIFI_DEVICES",
+    "certificate_common_name": "$FLEET_VAR_HOST_HARDWARE_SERIAL",
+    "username_template": "$FLEET_VAR_HOST_HARDWARE_SERIAL",
+    "certificate_user_principal_names": [
+      "$FLEET_VAR_HOST_END_USER_IDP_USERNAME"
+    ],
+    "mtls_cert_expires_at": "2027-10-15T09:21:10Z",
+    "created_at": "2026-10-15T09:21:10Z",
+    "updated_at": "2026-10-15T09:21:10Z"
   }
   ```
 
@@ -91,6 +131,85 @@ examples:
             "$FLEET_VAR_HOST_HARDWARE_SERIAL"
           ],
           "certificate_seat_id": "$FLEET_VAR_HOST_END_USER_EMAIL_IDP"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+- name: 200 Default response (2)
+  request:
+    method: GET
+    url: '{{baseUrl}}/api/v1/fleet/certificate_authorities/:id'
+    params:
+    - name: id
+      value: ''
+      type: path
+    body:
+      type: json
+      data: |-
+        {
+          "id": 0
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "id": 7,
+          "type": "google_cas",
+          "name": "GOOGLE_WIFI",
+          "project": "my-project",
+          "location": "us-central1",
+          "ca_pool": "my-ca-pool",
+          "api_key_json": "********"
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+- name: 200 Default response
+  request:
+    method: GET
+    url: '{{baseUrl}}/api/v1/fleet/certificate_authorities/:id'
+    params:
+    - name: id
+      value: ''
+      type: path
+    body:
+      type: json
+      data: |-
+        {
+          "id": 0
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "id": 7,
+          "type": "ejbca",
+          "name": "EJBCA_WIFI",
+          "url": "https://ejbca.example.com:8443",
+          "trust_ca_bundle": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+          "certificate_authority_name": "ManagementCA",
+          "certificate_profile_name": "ENDUSER",
+          "end_entity_profile_name": "WIFI_DEVICES",
+          "certificate_common_name": "$FLEET_VAR_HOST_HARDWARE_SERIAL",
+          "username_template": "$FLEET_VAR_HOST_HARDWARE_SERIAL",
+          "certificate_user_principal_names": [
+            "$FLEET_VAR_HOST_END_USER_IDP_USERNAME"
+          ],
+          "mtls_cert_expires_at": "2027-10-15T09:21:10Z",
+          "created_at": "2026-10-15T09:21:10Z",
+          "updated_at": "2026-10-15T09:21:10Z"
         }
     headers:
     - name: Content-Type

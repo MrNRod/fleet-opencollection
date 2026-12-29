@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required**. The ID of the host''s upcoming activity.'
 docs: |-
+  ((Admin)) ((Maintainer))
+
   `DELETE /api/v1/fleet/hosts/:id/activities/upcoming/:activity_id`
 
   #### Parameters

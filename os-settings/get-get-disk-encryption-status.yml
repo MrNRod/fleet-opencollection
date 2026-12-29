@@ -13,6 +13,8 @@ http:
     disabled: true
     description: _Available in Fleet Premium_. The fleet ID to filter the summary.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium_
 
   Get aggregate status counts of disk encryption enforced on macOS and Windows hosts.

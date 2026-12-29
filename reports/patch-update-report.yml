@@ -30,6 +30,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Modifies the report specified by ID.
 
   `PATCH /api/v1/fleet/reports/:id`

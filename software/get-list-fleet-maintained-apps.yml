@@ -51,6 +51,8 @@ http:
     disabled: true
     description: If `true`, only return apps that have not yet been added to the fleet. Requires `fleet_id`.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   List available Fleet-maintained apps.
 
   `GET /api/v1/fleet/software/fleet_maintained_apps`

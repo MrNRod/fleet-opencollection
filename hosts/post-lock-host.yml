@@ -17,6 +17,8 @@ http:
     disabled: true
     description: For macOS hosts, whether to return the unlock PIN.
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Sends a command to lock the specified macOS, iOS, iPadOS, Linux, Windows, or Android host. The host is locked once it comes online.

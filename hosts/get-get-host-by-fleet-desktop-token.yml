@@ -24,6 +24,8 @@ http:
     description: _Available in Fleet Premium_. If `true`, the response's `policies` list will include policies marked
       `hidden`. Hidden policies are omitted by default.
 docs: |-
+  ((Public with valid token))
+
   Returns a subset of information about the host specified by `token`. To get all information about a host, use the ["Get host"](#get-host) endpoint.
 
   `GET /api/v1/fleet/device/:token`

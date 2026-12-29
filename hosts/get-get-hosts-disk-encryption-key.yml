@@ -18,6 +18,8 @@ http:
     description: Tells Fleet whether or not to fallback to serial lookup for archived encryption keys. Requires
       global user permission to use.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Retrieves the disk encryption key for a host.
 
   The host will only return a key if its disk encryption status is "Verified." Get hosts' disk encryption statuses using the [List hosts endpoint](#list-hosts) and `os_settings_disk_encryption` parameter.
@@ -53,6 +55,25 @@ docs: |-
 
   `rotation_pending` is `true` while a [rotation request](#rotate-hosts-disk-encryption-key) is waiting for the host to acknowledge it. `key` is the current key until the host acknowledges the rotation.
 
+
+  ##### Key can't be decrypted
+
+  `Status: 422 Unprocessable entity`
+
+  Returned when Fleet has a key for the host but can't decrypt it. For a Windows host that Fleet has asked to escrow a new key, the reason says so, as in this example.
+
+  ```json
+  {
+    "message": "Unprocessable Entity",
+    "errors": [
+      {
+        "name": "base",
+        "reason": "Couldn't decrypt the disk encryption key. The host will escrow a new one when it comes online."
+      }
+    ]
+  }
+  ```
+
   Reference: https://fleetdm.com/docs/rest-api/rest-api#get-hosts-disk-encryption-key
 examples:
 - name: 200 Default response
@@ -83,6 +104,39 @@ examples:
             "updated_at": "2022-12-01T05:31:43Z",
             "rotation_pending": false
           }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json
+- name: 422 Key can't be decrypted
+  request:
+    method: GET
+    url: '{{baseUrl}}/api/v1/fleet/hosts/:id/encryption_key'
+    params:
+    - name: id
+      value: ''
+      type: path
+      description: '**Required** The id of the host to get the disk encryption key for.'
+    - name: allow_serial_lookup
+      value: ''
+      type: query
+      disabled: true
+      description: Tells Fleet whether or not to fallback to serial lookup for archived encryption keys. Requires
+        global user permission to use.
+  response:
+    status: 422
+    statusText: Unprocessable Content
+    body:
+      type: json
+      data: |-
+        {
+          "message": "Unprocessable Entity",
+          "errors": [
+            {
+              "name": "base",
+              "reason": "Couldn't decrypt the disk encryption key. The host will escrow a new one when it comes online."
+            }
+          ]
         }
     headers:
     - name: Content-Type

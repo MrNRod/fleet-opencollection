@@ -18,6 +18,8 @@ http:
     description: _Available in Fleet Premium_. Filters response data to the specified fleet. Use `0` to filter by
       "Unassigned" hosts.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns information about the specified software. By default, `versions` are sorted in descending order by the `hosts_count` field.
 
   `GET /api/v1/fleet/software/titles/:id`
@@ -220,15 +222,89 @@ docs: |-
 
   For in-house iOS apps, the `software_package` field is populated with package information.
 
-  For Apple App Store and Google Play apps, the `software_package` field is `null` and `app_store_app` is populated with information from the store. For example:
+  For Apple App Store and Google Play apps, the `software_package` field is `null` and `app_store_apps` is populated with information from the store.
+
+  A software title can have more than one app store apps on the same fleet for iOS, iPadOS, and Android. Each one is a *version* of the app, and the `app_store_apps` array lists all of them. Fleet always installs the latest version available in the Apple App Store or Google Play, so versions don't differ by the app version that's installed. Instead, each version carries its own settings: `name`, `self_service`, `categories`, labels (`labels_include_any`, `labels_exclude_any`, `labels_include_all`), automatic update settings, and managed app configuration.
+
+  `app_store_app` is kept for backwards compatibility and contains the first-added version.
+
+  For iOS, iPadOS, and Android apps, each version includes `configuration`, the version's managed app configuration. It's in XML format for iOS and iPadOS apps, and JSON format for Android apps.
+
+  If a host is in scope for more than one version, Fleet installs the one that was added first (the earliest `created_at`).
+
+  > Install, pending, and failed counts in `app_store_apps.status` are separate for each version.
+
+  For example:
 
   ```json
   {
+    "app_store_apps": [
+      {
+        "id": 41,
+        "name": "Production",
+        "app_store_id": "6443476492",
+        "platform": "ios",
+        "version": "2.6.0",
+        "status": {
+          "installed": 13,
+          "pending": 0,
+          "failed": 2
+        },
+        "self_service": true,
+        "automatic_install_policies": null,
+        "labels_include_any": null,
+        "labels_exclude_any": [
+          {
+            "name": "IT team",
+            "id": 12
+          }
+        ],
+        "labels_include_all": null,
+        "auto_update_enabled": true,
+        "auto_update_window_start": "00:00",
+        "auto_update_window_end": "04:00",
+        "created_at": "2026-01-28T21:49:04.145909Z",
+        "categories": [
+          "🔐 Security"
+        ],
+        "display_name": "Cloudflare One Agent",
+        "configuration": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>...<!-- Production config -->"
+      },
+      {
+        "id": 42,
+        "name": "Test",
+        "app_store_id": "6443476492",
+        "platform": "ios",
+        "version": "2.6.0",
+        "status": {
+          "installed": 2,
+          "pending": 1,
+          "failed": 0
+        },
+        "self_service": false,
+        "automatic_install_policies": null,
+        "labels_include_any": [
+          {
+            "name": "IT team",
+            "id": 12
+          }
+        ],
+        "labels_exclude_any": null,
+        "labels_include_all": null,
+        "auto_update_enabled": false,
+        "auto_update_window_start": null,
+        "auto_update_window_end": null,
+        "created_at": "2026-02-03T10:14:22.882031Z",
+        "categories": null,
+        "display_name": "Cloudflare One Agent",
+        "configuration": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>...<!-- Test config -->"
+      }
+    ],
     "app_store_app": {
-      "app_store_id": "361285480",
-      "platform": "darwin",
-      "name": "Keynote: Design Presentations",
-      "latest_version": "15.2.1",
+      "app_store_id": "6443476492",
+      "platform": "ios",
+      "name": "Cloudflare One Agent",
+      "latest_version": "2.6.0",
       "status": {
         "installed": 13,
         "pending": 0,
@@ -237,16 +313,30 @@ docs: |-
       "self_service": true,
       "automatic_install_policies": null,
       "labels_include_any": null,
-      "labels_exclude_any": null,
+      "labels_exclude_any": [
+        {
+          "name": "IT team",
+          "id": 12
+        }
+      ],
       "labels_include_all": null,
       "created_at": "2026-01-28T21:49:04.145909Z",
       "categories": [
-        "Productivity"
+        "🔐 Security"
       ],
-      "display_name": "Keynote"
+      "display_name": "Cloudflare One Agent",
+      "configuration": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>...<!-- Production config -->",
+      "vpp_token": {
+        "id": 1,
+        "org_name": "Fleet Device Management Inc.",
+        "location": "Fleet Device Management Inc.",
+        "country_code": "us"
+      }
     }
   }
   ```
+
+  For Apple App Store apps, `vpp_token` is the VPP token the app was added from in the specified fleet. Fleet uses this VPP token for all requests to Apple related to the app in that fleet. For Google Play apps, or if `fleet_id` isn't specified, `vpp_token` is `null`.
 
   Reference: https://fleetdm.com/docs/rest-api/rest-api#get-software
 examples:

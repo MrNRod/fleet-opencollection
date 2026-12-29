@@ -17,6 +17,8 @@ http:
     disabled: true
     description: When set, resets only this host's result for the policy instead of resetting all hosts.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Clears a policy's pass/fail results. Fleet does this automatically when you edit the policy's query or swap in a different script, software package, or VPP app (see [Resetting a policy's automation status](https://fleetdm.com/guides/automations#policy-automations)); use this endpoint to do it in a custom automation. Immediately sets `passing_host_count` and `failing_host_count` to `0` and wipes membership records so the counts remain `0` until hosts re-report. Pass the `host_id` query parameter to instead reset only a single host's result for the policy.
 
   `POST /api/v1/fleet/policies/:policy_id/reset`

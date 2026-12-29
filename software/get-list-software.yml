@@ -124,6 +124,8 @@ http:
       filename. `fleet_id` must be specified to filter by package name. This allows checking if a specific package
       already exists before uploading.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Get a list of all software.
 
   `GET /api/v1/fleet/software/titles`

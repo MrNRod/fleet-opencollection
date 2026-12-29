@@ -30,6 +30,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   `POST /api/v1/fleet/invites`
 
   #### Parameters

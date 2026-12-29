@@ -54,6 +54,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Retrieves a list of all CVEs affecting software and/or OS versions.
 
   `GET /api/v1/fleet/vulnerabilities`

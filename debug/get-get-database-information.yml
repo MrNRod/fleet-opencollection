@@ -11,6 +11,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Global admin))
+
   Returns information about the current state of the database; valid keys are:
 
   - `locks`: returns transaction locking information.

@@ -18,6 +18,8 @@ http:
     description: ID of the host. If included, variables in `subject_name`, and `subject_alternative_name` will be
       replaced with host's values.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Get details of the certificate added to Fleet.
 
   `GET /api/v1/fleet/certificates/:id`
