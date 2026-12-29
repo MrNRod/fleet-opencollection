@@ -1,7 +1,7 @@
 opencollection: 1.0.0
 info:
   name: Fleet REST API
-  version: 5.0.0
+  version: 5.0.1
 request:
   auth:
     type: bearer
@@ -9,9 +9,9 @@ request:
 docs:
   type: text/markdown
   content: |-
-    Unofficial Fleet API collection generated directly from fleet-v5.0.0. HTTP only; excludes WebSocket/SockJS and historical routes mentioned only in deprecation notices.
+    Unofficial Fleet API collection generated directly from fleet-v5.0.1. HTTP only; excludes WebSocket/SockJS and historical routes mentioned only in deprecation notices.
 
-    Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adapted from [Fleet REST API documentation](https://github.com/fleetdm/fleet/blob/fleet-v5.0.0/docs/REST%20API/rest-api.md).
+    Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Adapted from [Fleet REST API documentation](https://github.com/fleetdm/fleet/blob/fleet-v5.0.1/docs/REST%20API/rest-api.md).
 
     Copyright (c) 2020-present Fleet Device Management Inc. Copyright (c) 2017 Kolide.
 
@@ -19,7 +19,7 @@ docs:
 bundled: false
 extensions:
   fleet:
-    source_ref: fleet-v5.0.0
+    source_ref: fleet-v5.0.1
     source_sha256: a27d065e4ff87f7c25119318bd98f6eaa11c2bc900d24c23283abbc5681e30e4
     operation_count: 288
     path_count: 216
