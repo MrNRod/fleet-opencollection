@@ -40,6 +40,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   > [List custom macOS settings](https://github.com/fleetdm/fleet/blob/fleet-v4.40.0/docs/REST%20API/rest-api.md#list-custom-macos-settings-configuration-profiles) (`GET /api/v1/fleet/mdm/apple/profiles`) API endpoint is deprecated as of Fleet 4.41. It is maintained for backwards compatibility. Please use the below API endpoint instead.
 
   Get a list of the configuration profiles in Fleet.

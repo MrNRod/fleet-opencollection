@@ -23,6 +23,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   `POST /api/v1/fleet/fleets/:fleet_id/policies/delete`

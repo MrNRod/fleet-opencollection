@@ -85,6 +85,8 @@ http:
       disabled: true
       type: text
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium._
 
   Add a package (.pkg, .msi, .exe, .deb, .rpm, .tar.gz, .ipa) to install on Apple (macOS/iOS/iPadOS), Windows, or Linux hosts. Also supports adding a custom script (.sh and .py for macOS and Linux, .ps1 for Windows).

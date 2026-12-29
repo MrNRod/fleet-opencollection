@@ -21,6 +21,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes the report specified by name.
 
   `DELETE /api/v1/fleet/reports/:name`

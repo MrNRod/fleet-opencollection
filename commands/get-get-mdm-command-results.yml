@@ -18,6 +18,8 @@ http:
     disabled: true
     description: The host's `hostname`, `uuid`, or `hardware_serial`. Returns only results for the specified host.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   > The `GET /api/v1/fleet/mdm/apple/commandresults` API endpoint, deprecated as of Fleet 4.40, was removed in Fleet 4.93. Use the API endpoint below instead.
 
   This endpoint returns the results for a specific custom MDM command.

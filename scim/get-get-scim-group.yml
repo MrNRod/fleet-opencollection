@@ -17,6 +17,8 @@ http:
     disabled: true
     description: Comma-separated list of attributes to exclude. Use `members` to omit the member list.
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   `GET /api/v1/fleet/scim/Groups/:id`

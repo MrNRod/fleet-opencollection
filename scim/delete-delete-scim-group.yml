@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The group''s ID (format: `group-<number>`).'
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   `DELETE /api/v1/fleet/scim/Groups/:id`

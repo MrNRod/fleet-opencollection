@@ -13,6 +13,8 @@ http:
     disabled: true
     description: The fleet ID for which to return the custom enrollment profile, or "Unassigned" if omitted.
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Gets the custom MDM setup enrollment profile for a fleet or "Unassigned".

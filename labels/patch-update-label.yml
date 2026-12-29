@@ -24,6 +24,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Updates the specified label. Note: Label queries, platforms, and fleets are immutable. To change these, you must delete the label and create a new label.
 
   `PATCH /api/v1/fleet/labels/:id`

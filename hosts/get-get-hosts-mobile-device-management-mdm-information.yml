@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required** The id of the host to get the details for'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Currently supports Windows and macOS.
 
   Retrieves a host's MDM enrollment status and MDM server URL.

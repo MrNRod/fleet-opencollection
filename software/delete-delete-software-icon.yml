@@ -17,6 +17,8 @@ http:
     disabled: true
     description: '**Required**. The fleet ID. Deletes the software icon in the specified fleet.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium._
 
   Delete a custom icon added via [Update software icon](#update-software-icon). This will revert to using the software title's built-in icon.

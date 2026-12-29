@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/debug/trace_sampler'
   auth: inherit
 docs: |-
+  ((Global admin))
+
   Returns the current [trace sampling](https://fleetdm.com/docs/deploy/reference-architectures#sampling) settings. Only has effect when tracing is enabled (see [logging_tracing_enabled](https://fleetdm.com/docs/configuration/fleet-server-configuration#logging-tracing-enabled)). Requires a global admin.
 
   `GET /debug/trace_sampler`

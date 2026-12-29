@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The self-service category ID.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes the specified self-service category. Software assigned to the deleted category is removed from that category but otherwise unaffected. Only global and fleet admins and maintainers can call this endpoint.
 
   `DELETE /api/v1/fleet/software/self_service_categories/:id`

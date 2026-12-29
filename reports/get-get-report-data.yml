@@ -45,6 +45,8 @@ http:
     description: '**Requires `order_key`**. The direction of the order given the order key. Options include `"asc"`
       and `"desc"`. Default is `"desc"`.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns a specific report's data.
 
   `GET /api/v1/fleet/reports/:id/report`

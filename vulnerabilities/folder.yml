@@ -1,6 +1,6 @@
 info:
   name: Vulnerabilities
   type: folder
-  seq: 21
+  seq: 22
 request:
   auth: inherit

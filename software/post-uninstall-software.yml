@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required**. The software title''s ID.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician))
+
   _Available in Fleet Premium._
 
   Uninstalls software from a host.

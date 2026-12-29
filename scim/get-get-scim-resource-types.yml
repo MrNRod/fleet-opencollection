@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/scim/ResourceTypes'
   auth: inherit
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   Returns the resource types supported by Fleet's SCIM implementation (`User` and `Group`).

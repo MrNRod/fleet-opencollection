@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/ab_tokens'
   auth: inherit
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   _Available in Fleet Premium_
 
   `GET /api/v1/fleet/ab_tokens`

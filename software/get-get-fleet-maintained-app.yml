@@ -18,6 +18,8 @@ http:
     description: If supplied, set `software_title_id` on the response when an installer or VPP app has already been
       added to that fleet for that software.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Returns information about the specified Fleet-maintained app.
 
   `GET /api/v1/fleet/software/fleet_maintained_apps/:id`

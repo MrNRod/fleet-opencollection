@@ -21,6 +21,8 @@ http:
       disabled: true
       type: text
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Uploads a script, making it available to run on hosts assigned to the specified fleet (or "Unassigned").
 
   > You need to send a request of type `multipart/form-data`.

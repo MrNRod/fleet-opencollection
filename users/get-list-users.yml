@@ -45,6 +45,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Global maintainer)) ((Global technician)) ((Global observer+)) ((Global observer))
+
   Returns a list of all enabled users
 
   `GET /api/v1/fleet/users`

@@ -17,6 +17,8 @@ http:
     disabled: true
     description: If specified and set to "media", downloads the asset.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Get or download the original Apple asset declaration file that was uploaded to Fleet.
 
   `GET /api/v1/fleet/assets/:asset_uuid`

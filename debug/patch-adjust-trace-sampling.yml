@@ -16,6 +16,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   Updates one or more [trace sampling](https://fleetdm.com/docs/deploy/reference-architectures#sampling) settings at runtime, without restarting the server. Only the fields included in the request body are changed. Each Fleet server polls for changes about once a minute, so an update applies across all servers within roughly a minute. Requires a global admin.
 
   `PATCH /debug/trace_sampler`

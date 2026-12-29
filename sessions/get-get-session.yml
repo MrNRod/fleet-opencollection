@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The ID of the desired session.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns the session information for the session specified by ID.
 
   `GET /api/v1/fleet/sessions/:id`

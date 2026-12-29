@@ -11,6 +11,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Global admin))
+
   Returns a list of the user's sessions in Fleet.
 
   `GET /api/v1/fleet/users/:id/sessions`

@@ -17,6 +17,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer))
+
   This endpoint tells Fleet to run a custom MDM command on the targeted macOS, iOS, iPadOS, Windows, or Android hosts the next time they come online.
 
   The MDM command payloads must be base64-encoded.

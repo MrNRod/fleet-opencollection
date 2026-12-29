@@ -13,6 +13,8 @@ http:
     description: '**Required** The fleet ID for the package. Zero (0) can be specified to get information about
       the bootstrap package for "Unassigned" hosts.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Delete a fleet's bootstrap package.

@@ -26,6 +26,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   Replaces all existing custom host vital definitions with the provided list. Existing vitals not included in the list are deleted, which fails if one of them is still referenced by a script, configuration profile, or Host vitals label.
 
   `PUT /api/v1/fleet/spec/custom_host_vitals`

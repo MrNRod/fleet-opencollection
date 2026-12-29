@@ -1,12 +1,14 @@
 info:
   name: Delete Android Enterprise
   type: http
-  seq: 5
+  seq: 7
 http:
   method: DELETE
   url: '{{baseUrl}}/api/v1/fleet/android_enterprise'
   auth: inherit
 docs: |-
+  ((Global admin))
+
   Delete Android Enterprise that's connected to Fleet. Once deleted, hosts that belong to Android Enterprise will be un-enrolled and Android MDM features will be turned off.
 
   `DELETE /api/v1/fleet/android_enterprise`

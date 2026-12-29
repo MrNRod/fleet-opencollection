@@ -1,6 +1,6 @@
 info:
   name: Targets
   type: folder
-  seq: 22
+  seq: 23
 request:
   auth: inherit

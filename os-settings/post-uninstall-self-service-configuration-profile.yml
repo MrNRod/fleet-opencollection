@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required.** The UUID of the self-service configuration profile to uninstall.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium._
 
   Removes a self-service (opt-in) configuration profile from the specified host on the end user's behalf. Fleet queues the removal and delivers it on the next profile run. The profile stays available for the host to install again.

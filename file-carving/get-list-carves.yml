@@ -40,6 +40,8 @@ http:
     disabled: true
     description: 'Include expired carves (default: false)'
 docs: |-
+  ((Global admin))
+
   Retrieves a list of the non expired carves. Carve contents remain available for 24 hours after the first data is provided from the osquery client.
 
   `GET /api/v1/fleet/carves`

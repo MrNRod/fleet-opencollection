@@ -30,6 +30,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   Partially updates a user using SCIM patch operations. Supports `add`, `replace`, and `remove` operations on `userName`, `externalId`, `active`, `name.givenName`, `name.familyName`, `emails`, and `urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department`.

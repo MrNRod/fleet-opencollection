@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The ID of the host'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Requires Fleet's MDM properly [enabled and configured](https://fleetdm.com/docs/using-fleet/mdm-setup).
 
   Retrieves a list of the configuration profiles assigned to a host.

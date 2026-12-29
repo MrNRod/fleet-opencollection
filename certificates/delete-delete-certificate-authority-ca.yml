@@ -13,6 +13,8 @@ http:
     description: '**Required.** The certificate authority (CA) ID in Fleet. You can see your CAs IDs using the [List
       certificate authorities endpoint](#list-certificate-authorities-cas).'
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   When the CA is deleted, the issued certificates will remain on existing hosts.
 
   `DELETE /api/v1/fleet/certificate_authorities/:id`

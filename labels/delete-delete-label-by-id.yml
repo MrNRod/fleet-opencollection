@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The label''s id.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Deletes the label specified by ID.
 
   `DELETE /api/v1/fleet/labels/id/:id`

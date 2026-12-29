@@ -40,6 +40,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   _Available in Fleet Premium_
 
   `GET /api/v1/fleet/fleets`

@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The user''s ID.'
 docs: |-
+  ((Global admin))
+
   _Available in Fleet Premium_
 
   `GET /api/v1/fleet/scim/Users/:id`

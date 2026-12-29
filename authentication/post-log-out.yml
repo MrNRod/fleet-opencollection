@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/logout'
   auth: inherit
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Logs out the authenticated user.
 
   `POST /api/v1/fleet/logout`

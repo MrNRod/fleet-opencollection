@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The user''s id.'
 docs: |-
+  ((Admin))
+
   Delete the specified user from Fleet.
 
   `DELETE /api/v1/fleet/users/:id`

@@ -18,6 +18,8 @@ http:
     description: _Available in Fleet Premium_. Filters response data to the specified fleet. Use `0` to filter by
       "Unassigned" hosts.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns information about the specified software version.
 
   `GET /api/v1/fleet/software/versions/:id`

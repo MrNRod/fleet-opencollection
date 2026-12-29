@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The id of the desired session.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Deletes the session specified by ID. When the user associated with the session next attempts to access Fleet, they will be asked to log in.
 
   `DELETE /api/v1/fleet/sessions/:id`

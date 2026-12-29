@@ -13,6 +13,8 @@ http:
     disabled: true
     description: '**Required**. The fleet ID. Use `0` to list categories for "Unassigned" hosts.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Lists all self-service categories on the specified fleet.
 
   `GET /api/v1/fleet/software/self_service_categories`

@@ -1,0 +1,77 @@
+info:
+  name: Get patch deadline settings
+  type: http
+  seq: 26
+http:
+  method: GET
+  url: '{{baseUrl}}/api/v1/fleet/software/patch_deadline_settings'
+  auth: inherit
+  params:
+  - name: fleet_id
+    value: ''
+    type: query
+    disabled: true
+    description: '**Required**. The fleet ID. Use `0` for "Unassigned" hosts.'
+docs: |-
+  _Available in Fleet Premium_
+
+  Returns the fleet's patch deadline settings. Fleet-maintained apps with a patch policy that has `patch_deadline` set to `true` are patched at these deadlines. If the settings were never updated, Fleet returns the default: Tuesday at `"17:00"`.
+
+  `GET /api/v1/fleet/software/patch_deadline_settings`
+
+  #### Parameters
+
+  | Name     | Type    | In    | Description                                                                    |
+  | -------- | ------- | ----- | ------------------------------------------------------------------------------ |
+  | fleet_id | integer | query | **Required**. The fleet ID. Use `0` for "Unassigned" hosts.                    |
+
+  #### Example
+
+  `GET /api/v1/fleet/software/patch_deadline_settings?fleet_id=3`
+
+  ##### Default response
+
+  `Status: 200`
+
+  ```json
+  {
+    "patch_deadline_settings": {
+      "fleet_id": 3,
+      "days": ["monday", "wednesday", "friday"],
+      "time": "11:00"
+    }
+  }
+  ```
+
+  Reference: https://fleetdm.com/docs/rest-api/rest-api#get-patch-deadline-settings
+examples:
+- name: 200 Default response
+  request:
+    method: GET
+    url: '{{baseUrl}}/api/v1/fleet/software/patch_deadline_settings'
+    params:
+    - name: fleet_id
+      value: ''
+      type: query
+      disabled: true
+      description: '**Required**. The fleet ID. Use `0` for "Unassigned" hosts.'
+  response:
+    status: 200
+    statusText: OK
+    body:
+      type: json
+      data: |-
+        {
+          "patch_deadline_settings": {
+            "fleet_id": 3,
+            "days": [
+              "monday",
+              "wednesday",
+              "friday"
+            ],
+            "time": "11:00"
+          }
+        }
+    headers:
+    - name: Content-Type
+      value: application/json

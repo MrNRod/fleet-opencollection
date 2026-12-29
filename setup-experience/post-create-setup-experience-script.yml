@@ -21,6 +21,8 @@ http:
       disabled: true
       type: file
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   _Available in Fleet Premium_
 
   Add a script that will automatically run during macOS setup.

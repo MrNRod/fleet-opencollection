@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required** The id of the host to get the details for'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Retrieves a host's MDM enrollment status, MDM server URL, and Munki version.
 
   `GET /api/v1/fleet/hosts/:id/macadmins`

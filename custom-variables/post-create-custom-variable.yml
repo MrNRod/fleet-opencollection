@@ -17,6 +17,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   Creates a custom variable that can be used in scripts, configuration profiles, and host name templates prefixed with `$FLEET_SECRET_`.
 
 

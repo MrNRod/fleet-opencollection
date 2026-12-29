@@ -1,6 +1,6 @@
 info:
   name: Custom host vitals
   type: folder
-  seq: 28
+  seq: 29
 request:
   auth: inherit

@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The ID of the host to rotate the disk encryption key for.'
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Sends an MDM command that rotates the FileVault recovery key for a macOS host. Fleet escrows the new key as soon as the host acknowledges the command. The host doesn't need a user logged in. Until then, [Get host's disk encryption key](#get-hosts-disk-encryption-key) returns the current key with `rotation_pending` set to `true`.

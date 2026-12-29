@@ -20,6 +20,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Public))
+
   Creates a user account after an invited user provides registration information and submits the form.
 
   `POST /api/v1/fleet/users`

@@ -21,6 +21,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer))
+
   `PUT /api/v1/fleet/hosts/:id/device_mapping`
 
   Updates the email for the data source in the human-device mapping. This source can only have one email.

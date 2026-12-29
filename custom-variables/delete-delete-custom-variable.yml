@@ -11,6 +11,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   Removes a custom variable from Fleet.
 
   `DELETE /api/v1/fleet/custom_variables/:id`

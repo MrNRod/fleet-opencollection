@@ -27,6 +27,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   `PATCH /api/v1/fleet/global/policies/:id`
 
   #### Parameters

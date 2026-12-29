@@ -25,6 +25,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer))
+
   Sets a host's value for a custom host vital.
 
   `PUT /api/v1/fleet/hosts/:host_id/custom_host_vitals/:id`

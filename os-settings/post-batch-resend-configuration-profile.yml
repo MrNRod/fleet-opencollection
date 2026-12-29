@@ -19,6 +19,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   `POST /api/v1/fleet/configuration_profiles/resend/batch`
 
   #### Parameters

@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The policy''s ID.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Global GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   `GET /api/v1/fleet/global/policies/:id`
 
   #### Parameters

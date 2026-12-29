@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The user''s invite token.'
 docs: |-
+  ((Public))
+
   Verify the specified invite.
 
   `GET /api/v1/fleet/invites/:token`

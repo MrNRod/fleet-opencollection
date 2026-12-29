@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The host''s id.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician))
+
   Deletes the specified host from Fleet. Note that a deleted host will fail authentication with the previous node key, and in most osquery configurations will attempt to re-enroll automatically. If the host still has a valid enroll secret, it will re-enroll successfully.
 
   `DELETE /api/v1/fleet/hosts/:id`

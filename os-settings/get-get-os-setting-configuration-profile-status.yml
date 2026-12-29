@@ -16,6 +16,8 @@ http:
     value: ''
     type: path
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Get status counts of a single OS settings (configuration profile) enforced on hosts.
 
   `GET /api/v1/fleet/configuration_profiles/:profile_uuid/status`

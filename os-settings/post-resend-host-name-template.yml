@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The ID of the host to resend to.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   _Available in Fleet Premium_
 
   Resends the host name template MDM command to a host whose host name status is "failed" or "verified". The host's status returns to "pending" (shown as "Enforcing" in the UI) until the device applies the name again.

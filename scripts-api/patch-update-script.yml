@@ -20,6 +20,8 @@ http:
       disabled: false
       type: file
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Modifies an existing script.
 
   > You need to send a request of type `multipart/form-data`.

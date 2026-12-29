@@ -20,6 +20,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps))
+
   Deletes the reports specified by ID. Returns the count of reports successfully deleted.
 
   `POST /api/v1/fleet/reports/delete`

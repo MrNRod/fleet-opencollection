@@ -1,6 +1,6 @@
 info:
   name: Debug
   type: folder
-  seq: 26
+  seq: 27
 request:
   auth: inherit

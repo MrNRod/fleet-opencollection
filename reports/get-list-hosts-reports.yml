@@ -43,6 +43,8 @@ http:
     description: '**Requires `order_key`**. The direction of the order given the order key. Options include `"asc"`
       and `"desc"`. Default is `"asc"`.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Lists the saved reports that run on a host, along with the first result for each report that saves results.
 
   `GET /api/v1/fleet/hosts/:id/reports`

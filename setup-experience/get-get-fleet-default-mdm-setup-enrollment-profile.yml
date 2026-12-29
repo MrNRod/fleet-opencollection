@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/enrollment_profiles/automatic/default'
   auth: inherit
 docs: |-
+  ((Admin)) ((Maintainer))
+
   _Available in Fleet Premium_
 
   Gets the Fleet default MDM setup enrollment profile. This is the profile Fleet registers with Apple for devices in fleets that do not have a custom MDM setup enrollment profile uploaded.

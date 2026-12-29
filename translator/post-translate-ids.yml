@@ -41,6 +41,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global technician)) ((Global observer+)) ((Global observer))
+
   Transforms a host name into a host id. For example, the Fleet UI uses this endpoint when sending live reports to a set of hosts.
 
   `POST /api/v1/fleet/translate`

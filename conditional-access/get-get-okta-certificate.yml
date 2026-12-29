@@ -7,6 +7,8 @@ http:
   url: '{{baseUrl}}/api/v1/fleet/conditional_access/idp/signing_cert'
   auth: inherit
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps)) ((Global technician))
+
   Download the SAML IdP signing certificate for Okta conditional access. Okta uses this certificate to verify SAML assertions signed by Fleet.
 
   `GET /api/v1/fleet/conditional_access/idp/signing_cert`

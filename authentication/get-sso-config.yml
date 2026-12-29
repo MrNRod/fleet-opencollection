@@ -6,6 +6,8 @@ http:
   method: GET
   url: '{{baseUrl}}/api/v1/fleet/sso'
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Gets the current SSO configuration.
 
   `GET /api/v1/fleet/sso`

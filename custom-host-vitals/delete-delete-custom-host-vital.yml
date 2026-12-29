@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required.** The custom host vital''s ID.'
 docs: |-
+  ((Global admin)) ((Global maintainer)) ((Global GitOps))
+
   Deletes a custom host vital, along with any per-host values set for it.
 
   `DELETE /api/v1/fleet/custom_host_vitals/:id`

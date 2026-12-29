@@ -1,6 +1,6 @@
 info:
   name: Self-service categories
   type: folder
-  seq: 20
+  seq: 21
 request:
   auth: inherit

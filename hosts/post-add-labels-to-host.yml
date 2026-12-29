@@ -23,6 +23,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Adds manual labels to a host.
 
   `POST /api/v1/fleet/hosts/:id/labels`

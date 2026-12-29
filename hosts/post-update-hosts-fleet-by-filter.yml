@@ -22,6 +22,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician))
+
   _Available in Fleet Premium_
 
   `POST /api/v1/fleet/hosts/transfer/filter`
@@ -41,9 +43,7 @@ docs: |-
   | query                             | string  | Search query keywords. Searchable fields include `hostname`, `hardware_serial`, `uuid`, and `ipv4`. |
   | status                            | string  | Host status. Can either be `new`, `online`, `offline`, `mia` or `missing`. |
   | label_id                          | number  | ID of a label to filter by.  |
-  | fleet_id                           | number  | ID of the fleet to filter by. |
-
-  > Note: `label_id` and `status` filters cannot be used at the same time.
+  | fleet_id                           | number  | ID of the fleet to filter by. Use `0` to filter by "Unassigned" hosts. |
 
 
   #### Example

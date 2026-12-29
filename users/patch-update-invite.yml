@@ -34,6 +34,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin))
+
   `PATCH /api/v1/fleet/invites/:id`
 
   #### Parameters

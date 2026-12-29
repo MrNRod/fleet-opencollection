@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The host''s `id`.'
 docs: |-
+  ((Global admin))
+
   Retrieves the end user url for the host's **My device** page.
 
   `GET /api/v1/fleet/hosts/:id/device_url`

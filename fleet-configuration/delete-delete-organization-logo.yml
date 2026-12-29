@@ -22,6 +22,8 @@ http:
       disabled: true
       type: file
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   Delete a custom logo added via [Update organization logo](#update-organization-logo). This will revert to using the Fleet logo.
 
   `DELETE /api/v1/fleet/logo`

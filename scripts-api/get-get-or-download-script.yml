@@ -17,6 +17,8 @@ http:
     disabled: true
     description: If specified and set to "media", downloads the script's contents.
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   `GET /api/v1/fleet/scripts/:id`
 
   #### Parameters

@@ -13,6 +13,8 @@ http:
     disabled: true
     description: Whether or not clear the errors from Redis after reading them. Default is `false`
 docs: |-
+  ((Global admin))
+
   Returns a set of all the errors that happened in the server during the interval of time defined by the [logging_error_retention_period](https://fleetdm.com/docs/deploying/configuration#logging-error-retention-period) configuration.
 
   The server only stores and returns a single instance of each error.

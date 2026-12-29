@@ -12,6 +12,8 @@ http:
     type: path
     description: '**Required**. The id of the desired report.'
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns the report specified by ID.
 
   `GET /api/v1/fleet/reports/:id`

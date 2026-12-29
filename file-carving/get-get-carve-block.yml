@@ -16,6 +16,8 @@ http:
     type: path
     description: '**Required.** The desired carve block''s ID.'
 docs: |-
+  ((Global admin))
+
   Retrieves the specified carve block. This endpoint retrieves the data that was carved.
 
   `GET /api/v1/fleet/carves/:id/block/:block_id`

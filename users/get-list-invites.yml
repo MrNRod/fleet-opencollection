@@ -40,6 +40,8 @@ http:
     description: The value to get results after. This needs `order_key` defined, as that's the column that would
       be used.
 docs: |-
+  ((Global admin))
+
   Returns a list of the active invitations in Fleet.
 
   `GET /api/v1/fleet/invites`

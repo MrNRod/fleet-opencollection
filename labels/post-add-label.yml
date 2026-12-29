@@ -19,6 +19,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((GitOps)) ((Technician))
+
   Add a dynamic or manual label.
 
   `POST /api/v1/fleet/labels`

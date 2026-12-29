@@ -39,6 +39,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Admin)) ((Maintainer)) ((Technician)) ((Observer+)) ((Observer))
+
   Returns a list of batch script executions.
 
   `GET /api/v1/fleet/scripts/batch`

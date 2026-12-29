@@ -27,6 +27,8 @@ http:
   - name: Content-Type
     value: application/json
 docs: |-
+  ((Global admin)) ((Global GitOps))
+
   Modifies the Fleet's configuration with the supplied information.
 
   `PATCH /api/v1/fleet/config`
@@ -88,7 +90,8 @@ docs: |-
       "enable_analytics": true,
       "live_query_disabled": false,
       "query_reports_disabled": false,
-      "ai_features_disabled": false
+      "ai_features_disabled": false,
+      "mcp_disabled": false
     },
     "smtp_settings": {
       "enable_smtp": true,
@@ -158,6 +161,7 @@ docs: |-
       "enable_turn_on_windows_mdm_manually": false,
       "apple_require_hardware_attestation": false,
       "only_allow_apple_business_enrollment": false,
+      "enable_profile_validation": true,
       "enable_recovery_lock_password": true,
       "macos_updates": {
         "minimum_version": "12.3.1",
@@ -418,7 +422,8 @@ docs: |-
   | live_reporting_disabled           | boolean | Whether the live reporting capabilities are disabled.                                       |
   | discard_reports_data              | boolean | Whether storing report results are disabled.                                                |
   | ai_features_disabled              | boolean | Whether AI features are disabled.                                                           |
-  | report_cap                        | integer | The maximum number of results to store per report before the report is clipped. If the number of hosts is higher than this cap, Fleet uses the number of hosts instead, so a report that returns one result per host is never clipped. If increasing this cap, we recommend enabling reports for one report at time and monitoring your infrastructure. (Default: `1000`) |
+  | mcp_disabled                      | boolean | _Available in Fleet Premium._ Whether Fleet's built-in [MCP server](https://fleetdm.com/guides/fleet-mcp) is turned off. |
+  | report_cap                        | integer | The maximum number of results to store per report before the report is clipped. If the number of hosts is higher than this cap, Fleet uses the number of hosts instead, so a report that returns one result per host is never clipped. This cap doesn't change the per-host limit: Fleet doesn't store a host's results if the host returns more than 1,000 rows. If increasing this cap, we recommend enabling reports for one report at time and monitoring your infrastructure. (Default: `1000`) |
 
   > Note: If `server_url` changes, hosts that enrolled to the old URL will need to re-enroll, or they will no longer communicate with Fleet. Before re-enrolling Android hosts, you'll need to turn Android MDM off and back on to point Google to the new `server_url`.
 
@@ -433,7 +438,8 @@ docs: |-
       "enable_analytics": true,
       "live_reporting_disabled": false,
       "discard_reports_data": false,
-      "ai_features_disabled": false
+      "ai_features_disabled": false,
+      "mcp_disabled": false
     }
   }
   ```
@@ -724,7 +730,7 @@ docs: |-
   | enable_failing_policies           | boolean | Whether or not Jira integration is enabled for failing policies. Only one failing policy automation can be enabled at a given time (enable_failing_policies_webhook and enable_failing_policies). |
   | url                               | string  | The URL of the Jira server to integrate with. |
   | username                          | string  | The Jira username to use for this Jira integration. |
-  | api_token                         | string  | The API token of the Jira username to use for this Jira integration. |
+  | api_token                         | string  | The API token of the Jira username to use for this Jira integration. Atlassian API tokens [expire after one year at most](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/), so you'll have to create a new token and update this integration every year. |
   | project_key                       | string  | The Jira project key to use for this integration. Jira tickets will be created in this project. |
 
   <br/>
@@ -839,7 +845,7 @@ docs: |-
   | Name                              | Type    | Description   |
   | ---------------------             | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
   | windows_enabled_and_configured    | boolean | Enables Windows MDM support. |
-  | windows_entra_tenant_ids          | array | _Available in Fleet Premium._ IDs of Microsoft Entra tenants to connect to Fleet, to enable automatic (Autopilot) and manual enrollment by end users (**Settings** > **Accounts** > **Access work or school** on Windows). Find your **Tenant ID**, on [**Microsoft Entra ID** > **Home**](https://entra.microsoft.com/#home). |
+  | windows_entra_tenant_ids          | array | _Available in Fleet Premium._ IDs of Microsoft Entra tenants to connect to Fleet, to enable automatic (Autopilot) and manual enrollment by end users (**Settings** > **Accounts** > **Access work or school** on Windows). Not needed to enroll hosts with Fleet's agent (fleetd). Find your **Tenant ID**, on [**Microsoft Entra ID** > **Home**](https://entra.microsoft.com/#home). |
   | windows_entra_client_ids          | array | _Available in Fleet Premium._ Microsoft Entra application (client) IDs for the applications used to enroll Windows hosts via Microsoft Entra. Set this when you set up Entra enrollment: Microsoft Entra issues v2 access tokens whose audience is the application's client ID, so Fleet needs the client ID to authorize enrollment. Find your **Application (client) ID** on [**Microsoft Entra ID** > **App registrations**](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) > your MDM application > **Overview**. |
   | microsoft_graph_credential_invalid | boolean | _Available in Fleet Premium._ Read-only. `true` when at least one Microsoft Graph credential has been rejected by Microsoft Entra or denied by Microsoft Graph, so Windows Autopilot devices are no longer syncing. Resolve it by supplying a new client secret, or granting admin consent, with [Modify Microsoft Graph credentials](#modify-microsoft-graph-credentials). Fleet computes this field, so it's ignored if you try to set it. |
   | enable_turn_on_windows_mdm_manually | boolean | _Available in Fleet Premium._ Specifies whether or not to require end users to manually turn on MDM in **Settings > Access work or school**. If `false`, MDM is automatically turned on for all Windows hosts that aren't connected to any MDM solution. |
@@ -847,6 +853,7 @@ docs: |-
   | windows_require_bitlocker_pin           | boolean | _Available in Fleet Premium._ End users on Windows hosts that are "Unassigned" will be required to set a BitLocker PIN if set to true. `enable_disk_encryption` must be set to true. When the PIN is set, it's required to unlock Windows host during startup. |
   | apple_require_hardware_attestation | boolean | _Available in Fleet Premium._ Specifies whether or not to require Apple hosts with supported hardware (Apple Silicon Macs, and iPhones and iPads with an A11 Bionic or later chip running iOS/iPadOS 16 or later) to complete a device attestation challenge verifying that the hardware serial matches a known host record from ABM as part of DEP enrollment. Hosts without supported hardware (for example, Intel Macs) enroll with SCEP and aren't attested, unless `only_allow_apple_business_enrollment` is also enabled. In that case, they can't enroll. |
   | only_allow_apple_business_enrollment | boolean | _Available in Fleet Premium._ Specifies whether or not to allow only Apple hosts that are assigned to Fleet in Apple Business (AB) to turn on MDM, through Automated Device Enrollment (ADE). When enabled, manual enrollment, over-the-air (OTA) enrollment, and account-driven user enrollment (BYOD) are blocked. Fleet also stops renewing MDM certificates for enrolled hosts that aren't in AB, so those hosts lose MDM when their certificate expires. If `apple_require_hardware_attestation` is also enabled, only hosts with supported hardware can enroll (SCEP isn't used as a fallback), and enrolled hosts without supported hardware also stop renewing. |
+  | enable_profile_validation          | boolean | Specifies whether or not to check that recognized settings in Apple and Windows configuration profiles have values of the expected type when profiles are added or edited. Settings and payload types Fleet doesn't recognize are always allowed. Default is `true`. Set to `false` to skip this check. |
   | enable_recovery_lock_password     | boolean | _Available in Fleet Premium._ Unassigned hosts will have Recovery Lock password enabled if set to true. |
   | name_template                     | string  | _Available in Fleet Premium._ Naming convention applied to "Unassigned" macOS, iOS, and iPadOS hosts. Supports the built-in host identity and IdP end-user variables and custom (`$FLEET_SECRET_*`) variables; certificate authority variables aren't supported. See the [Update host name template](#update-host-name-template) endpoint for the full list. An empty string clears the template. To set the template for a fleet, use that endpoint. |
   | macos_updates            | object  | See [`mdm.macos_updates`](#mdm-macos-updates). |
@@ -1191,7 +1198,8 @@ examples:
             "enable_analytics": true,
             "live_query_disabled": false,
             "query_reports_disabled": false,
-            "ai_features_disabled": false
+            "ai_features_disabled": false,
+            "mcp_disabled": false
           },
           "smtp_settings": {
             "enable_smtp": true,
@@ -1261,6 +1269,7 @@ examples:
             "enable_turn_on_windows_mdm_manually": false,
             "apple_require_hardware_attestation": false,
             "only_allow_apple_business_enrollment": false,
+            "enable_profile_validation": true,
             "enable_recovery_lock_password": true,
             "macos_updates": {
               "minimum_version": "12.3.1",
